@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Odbiory - Mockup</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Ekran 1: Lista odbiorów -->
+    <div id="screen-receptions" class="screen active">
+        <header class="header">
+            <div class="header-left">
+                <i class="fas fa-bars"></i>
+            </div>
+            <h1>Odbiory</h1>
+            <div class="header-right">
+                <i class="fas fa-sync-alt" onclick="showScreen('screen-sync')"></i>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="sync-banner" onclick="showScreen('screen-sync')">
+                <i class="fas fa-cloud-upload-alt"></i>
+                <span>3 elementy do synchronizacji</span>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="section-title">Ostatnie odbiory</div>
+
+            <div class="reception-card" onclick="showScreen('screen-reception-detail')">
+                <div class="reception-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="reception-info">
+                    <div class="reception-name">Mieszkanie 15A</div>
+                    <div class="reception-address">ul. Słoneczna 12, Warszawa</div>
+                    <div class="reception-meta">
+                        <span class="defect-count"><i class="fas fa-exclamation-circle"></i> 5 usterek</span>
+                        <span class="reception-date">Dzisiaj, 14:30</span>
+                    </div>
+                </div>
+                <div class="reception-status pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="reception-card">
+                <div class="reception-icon">
+                    <i class="fas fa-warehouse"></i>
+                </div>
+                <div class="reception-info">
+                    <div class="reception-name">Garaż G-042</div>
+                    <div class="reception-address">ul. Przemysłowa 5, Kraków</div>
+                    <div class="reception-meta">
+                        <span class="defect-count"><i class="fas fa-exclamation-circle"></i> 2 usterki</span>
+                        <span class="reception-date">Wczoraj</span>
+                    </div>
+                </div>
+                <div class="reception-status synced">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+
+            <div class="reception-card">
+                <div class="reception-icon">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="reception-info">
+                    <div class="reception-name">Mieszkanie 8B</div>
+                    <div class="reception-address">ul. Parkowa 3, Gdańsk</div>
+                    <div class="reception-meta">
+                        <span class="defect-count"><i class="fas fa-exclamation-circle"></i> 12 usterek</span>
+                        <span class="reception-date">2 dni temu</span>
+                    </div>
+                </div>
+                <div class="reception-status synced">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <button class="fab" onclick="showScreen('screen-new-reception')">
+            <i class="fas fa-plus"></i>
+        </button>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Odbiory</span>
+            </div>
+            <div class="nav-item" onclick="showScreen('screen-sync')">
+                <i class="fas fa-sync-alt"></i>
+                <span>Sync</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Ustawienia</span>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Ekran 2: Nowy odbiór -->
+    <div id="screen-new-reception" class="screen">
+        <header class="header">
+            <div class="header-left" onclick="showScreen('screen-receptions')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Nowy odbiór</h1>
+            <div class="header-right"></div>
+        </header>
+
+        <div class="content form-content">
+            <div class="form-group">
+                <label>Nazwa odbioru</label>
+                <input type="text" placeholder="np. Mieszkanie 15A" value="Mieszkanie 22C">
+            </div>
+
+            <div class="form-group">
+                <label>Adres</label>
+                <input type="text" placeholder="np. ul. Słoneczna 12" value="ul. Nowa 8, Poznań">
+            </div>
+
+            <div class="form-group">
+                <label>Rzut lokalu</label>
+                <div class="file-upload" onclick="showScreen('screen-reception-detail')">
+                    <div class="file-upload-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="file-upload-text">
+                        <span class="file-name">rzut_mieszkanie_22c.pdf</span>
+                        <span class="file-size">1.2 MB</span>
+                    </div>
+                    <i class="fas fa-times file-remove"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Lub dodaj nowy rzut</label>
+                <div class="upload-buttons">
+                    <button class="upload-btn">
+                        <i class="fas fa-camera"></i>
+                        <span>Zrób zdjęcie</span>
+                    </button>
+                    <button class="upload-btn">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Wybierz plik</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action">
+            <button class="btn-primary" onclick="showScreen('screen-reception-detail')">
+                <i class="fas fa-check"></i>
+                Utwórz odbiór
+            </button>
+        </div>
+    </div>
+
+    <!-- Ekran 3: Szczegóły odbioru -->
+    <div id="screen-reception-detail" class="screen">
+        <header class="header">
+            <div class="header-left" onclick="showScreen('screen-receptions')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Mieszkanie 15A</h1>
+            <div class="header-right">
+                <i class="fas fa-ellipsis-v"></i>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="floor-plan-preview" onclick="showScreen('screen-floor-plan')">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f5f5f5' width='400' height='300'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='20' width='160' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='200' y='20' width='180' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='160' width='100' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='140' y='160' width='120' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='280' y='160' width='100' height='120'/%3E%3Ctext x='100' y='85' text-anchor='middle' fill='%23666' font-size='12'%3ESalon%3C/text%3E%3Ctext x='290' y='85' text-anchor='middle' fill='%23666' font-size='12'%3ESypialnia%3C/text%3E%3Ctext x='70' y='225' text-anchor='middle' fill='%23666' font-size='12'%3E%C5%81azienka%3C/text%3E%3Ctext x='200' y='225' text-anchor='middle' fill='%23666' font-size='12'%3EKuchnia%3C/text%3E%3Ctext x='330' y='225' text-anchor='middle' fill='%23666' font-size='12'%3EHall%3C/text%3E%3C/svg%3E" alt="Rzut mieszkania">
+                <div class="floor-plan-markers">
+                    <div class="marker" style="left: 25%; top: 30%;">1</div>
+                    <div class="marker" style="left: 70%; top: 25%;">2</div>
+                    <div class="marker" style="left: 18%; top: 75%;">3</div>
+                    <div class="marker" style="left: 50%; top: 70%;">4</div>
+                    <div class="marker" style="left: 85%; top: 65%;">5</div>
+                </div>
+                <div class="floor-plan-hint">
+                    <i class="fas fa-hand-pointer"></i> Dotknij aby dodać usterkę
+                </div>
+            </div>
+
+            <div class="section-header">
+                <div class="section-title">Usterki (5)</div>
+            </div>
+
+            <div class="defect-card" onclick="showScreen('screen-defect-detail')">
+                <div class="defect-number">1</div>
+                <div class="defect-content">
+                    <div class="defect-photos">
+                        <div class="photo-thumb"></div>
+                        <div class="photo-thumb"></div>
+                    </div>
+                    <div class="defect-info">
+                        <div class="defect-desc">Pęknięcie na ścianie przy oknie</div>
+                        <div class="defect-location">Salon</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="defect-card">
+                <div class="defect-number">2</div>
+                <div class="defect-content">
+                    <div class="defect-photos">
+                        <div class="photo-thumb"></div>
+                    </div>
+                    <div class="defect-info">
+                        <div class="defect-desc">Zarysowana podłoga</div>
+                        <div class="defect-location">Sypialnia</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="defect-card">
+                <div class="defect-number">3</div>
+                <div class="defect-content">
+                    <div class="defect-photos">
+                        <div class="photo-thumb"></div>
+                        <div class="photo-thumb"></div>
+                        <div class="photo-thumb"></div>
+                    </div>
+                    <div class="defect-info">
+                        <div class="defect-desc">Nieszczelność przy wannie</div>
+                        <div class="defect-location">Łazienka</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="defect-card">
+                <div class="defect-number">4</div>
+                <div class="defect-content">
+                    <div class="defect-photos">
+                        <div class="photo-thumb"></div>
+                    </div>
+                    <div class="defect-info">
+                        <div class="defect-desc">Brak listwy przypodłogowej</div>
+                        <div class="defect-location">Kuchnia</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+
+            <div class="defect-card">
+                <div class="defect-number">5</div>
+                <div class="defect-content">
+                    <div class="defect-photos">
+                        <div class="photo-thumb"></div>
+                    </div>
+                    <div class="defect-info">
+                        <div class="defect-desc">Uszkodzony włącznik światła</div>
+                        <div class="defect-location">Hall</div>
+                    </div>
+                </div>
+                <i class="fas fa-chevron-right"></i>
+            </div>
+        </div>
+
+        <button class="fab" onclick="showScreen('screen-floor-plan')">
+            <i class="fas fa-plus"></i>
+        </button>
+    </div>
+
+    <!-- Ekran 4: Widok rzutu (pełny ekran) -->
+    <div id="screen-floor-plan" class="screen">
+        <header class="header header-transparent">
+            <div class="header-left" onclick="showScreen('screen-reception-detail')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Zaznacz usterkę</h1>
+            <div class="header-right">
+                <i class="fas fa-expand"></i>
+            </div>
+        </header>
+
+        <div class="floor-plan-full" onclick="showScreen('screen-new-defect')">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f5f5f5' width='400' height='300'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='20' width='160' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='200' y='20' width='180' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='160' width='100' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='140' y='160' width='120' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='280' y='160' width='100' height='120'/%3E%3Ctext x='100' y='85' text-anchor='middle' fill='%23666' font-size='12'%3ESalon%3C/text%3E%3Ctext x='290' y='85' text-anchor='middle' fill='%23666' font-size='12'%3ESypialnia%3C/text%3E%3Ctext x='70' y='225' text-anchor='middle' fill='%23666' font-size='12'%3E%C5%81azienka%3C/text%3E%3Ctext x='200' y='225' text-anchor='middle' fill='%23666' font-size='12'%3EKuchnia%3C/text%3E%3Ctext x='330' y='225' text-anchor='middle' fill='%23666' font-size='12'%3EHall%3C/text%3E%3C/svg%3E" alt="Rzut mieszkania">
+            <div class="floor-plan-markers">
+                <div class="marker" style="left: 25%; top: 30%;">1</div>
+                <div class="marker" style="left: 70%; top: 25%;">2</div>
+                <div class="marker" style="left: 18%; top: 75%;">3</div>
+                <div class="marker" style="left: 50%; top: 70%;">4</div>
+                <div class="marker" style="left: 85%; top: 65%;">5</div>
+            </div>
+            <div class="tap-indicator">
+                <div class="tap-circle"></div>
+            </div>
+        </div>
+
+        <div class="floor-plan-instructions">
+            <i class="fas fa-hand-pointer"></i>
+            Dotknij miejsce usterki na rzucie
+        </div>
+    </div>
+
+    <!-- Ekran 5: Nowa usterka -->
+    <div id="screen-new-defect" class="screen">
+        <header class="header">
+            <div class="header-left" onclick="showScreen('screen-floor-plan')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Nowa usterka</h1>
+            <div class="header-right"></div>
+        </header>
+
+        <div class="content form-content">
+            <div class="location-indicator">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Pozycja zaznaczona na rzucie</span>
+                <div class="mini-map">
+                    <div class="mini-marker"></div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Opis usterki</label>
+                <textarea placeholder="Opisz usterkę..." rows="3">Odprysk farby na suficie</textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Zdjęcia</label>
+                <div class="photos-grid">
+                    <div class="photo-item">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23ddd' width='100' height='100'/%3E%3Ccircle fill='%23bbb' cx='50' cy='40' r='20'/%3E%3Crect fill='%23bbb' x='20' y='60' width='60' height='30'/%3E%3C/svg%3E" alt="Zdjęcie 1">
+                        <button class="photo-remove"><i class="fas fa-times"></i></button>
+                    </div>
+                    <div class="photo-item">
+                        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect fill='%23ddd' width='100' height='100'/%3E%3Ccircle fill='%23bbb' cx='50' cy='40' r='20'/%3E%3Crect fill='%23bbb' x='20' y='60' width='60' height='30'/%3E%3C/svg%3E" alt="Zdjęcie 2">
+                        <button class="photo-remove"><i class="fas fa-times"></i></button>
+                    </div>
+                    <button class="add-photo-btn" onclick="showScreen('screen-camera')">
+                        <i class="fas fa-camera"></i>
+                        <span>Dodaj</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action">
+            <button class="btn-primary" onclick="showScreen('screen-reception-detail')">
+                <i class="fas fa-check"></i>
+                Zapisz usterkę
+            </button>
+        </div>
+    </div>
+
+    <!-- Ekran 6: Aparat -->
+    <div id="screen-camera" class="screen screen-dark">
+        <header class="header header-dark">
+            <div class="header-left" onclick="showScreen('screen-new-defect')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Zrób zdjęcie</h1>
+            <div class="header-right">
+                <i class="fas fa-bolt"></i>
+            </div>
+        </header>
+
+        <div class="camera-preview">
+            <div class="camera-placeholder">
+                <i class="fas fa-camera"></i>
+                <span>Podgląd aparatu</span>
+            </div>
+        </div>
+
+        <div class="camera-controls">
+            <button class="camera-btn secondary">
+                <i class="fas fa-images"></i>
+            </button>
+            <button class="camera-btn primary" onclick="showScreen('screen-new-defect')">
+                <div class="shutter"></div>
+            </button>
+            <button class="camera-btn secondary">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+        </div>
+
+        <div class="camera-thumbnails">
+            <div class="camera-thumb"></div>
+            <div class="camera-thumb"></div>
+            <span class="thumb-count">2 zdjęcia</span>
+        </div>
+    </div>
+
+    <!-- Ekran 7: Szczegóły usterki -->
+    <div id="screen-defect-detail" class="screen">
+        <header class="header">
+            <div class="header-left" onclick="showScreen('screen-reception-detail')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Usterka #1</h1>
+            <div class="header-right">
+                <i class="fas fa-edit"></i>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="defect-detail-photos">
+                <div class="main-photo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23e0e0e0' width='400' height='300'/%3E%3Cpath fill='%23bbb' d='M150 100 L250 100 L280 180 L120 180 Z'/%3E%3Ccircle fill='%23bbb' cx='320' cy='80' r='30'/%3E%3Crect fill='%23999' x='50' y='200' width='300' height='80'/%3E%3C/svg%3E" alt="Zdjęcie usterki">
+                </div>
+                <div class="photo-thumbnails">
+                    <div class="thumb active"></div>
+                    <div class="thumb"></div>
+                </div>
+            </div>
+
+            <div class="defect-detail-info">
+                <div class="detail-row">
+                    <div class="detail-label">Opis</div>
+                    <div class="detail-value">Pęknięcie na ścianie przy oknie, widoczne rozwarstwienie tynku</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Lokalizacja</div>
+                    <div class="detail-value">Salon - ściana wschodnia</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Data dodania</div>
+                    <div class="detail-value">21.01.2026, 14:35</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label">Status sync</div>
+                    <div class="detail-value">
+                        <span class="status-badge pending">Oczekuje</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="location-on-plan">
+                <div class="section-title">Lokalizacja na rzucie</div>
+                <div class="mini-floor-plan">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300'%3E%3Crect fill='%23f5f5f5' width='400' height='300'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='20' width='160' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='200' y='20' width='180' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='20' y='160' width='100' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='140' y='160' width='120' height='120'/%3E%3Crect fill='%23fff' stroke='%23333' stroke-width='2' x='280' y='160' width='100' height='120'/%3E%3C/svg%3E" alt="Rzut">
+                    <div class="marker highlight" style="left: 25%; top: 30%;">1</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action">
+            <button class="btn-secondary" onclick="showScreen('screen-camera')">
+                <i class="fas fa-camera"></i>
+                Dodaj zdjęcie
+            </button>
+        </div>
+    </div>
+
+    <!-- Ekran 8: Synchronizacja -->
+    <div id="screen-sync" class="screen">
+        <header class="header">
+            <div class="header-left" onclick="showScreen('screen-receptions')">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+            <h1>Synchronizacja</h1>
+            <div class="header-right"></div>
+        </header>
+
+        <div class="content">
+            <div class="network-status online">
+                <i class="fas fa-wifi"></i>
+                <span>Połączono z internetem</span>
+            </div>
+
+            <div class="sync-summary">
+                <div class="sync-stat">
+                    <div class="sync-number">3</div>
+                    <div class="sync-label">Do wysłania</div>
+                </div>
+                <div class="sync-stat">
+                    <div class="sync-number">12</div>
+                    <div class="sync-label">Zsynchronizowane</div>
+                </div>
+                <div class="sync-stat">
+                    <div class="sync-number">0</div>
+                    <div class="sync-label">Błędy</div>
+                </div>
+            </div>
+
+            <div class="section-title">Oczekujące na synchronizację</div>
+
+            <div class="sync-item">
+                <div class="sync-icon reception">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="sync-info">
+                    <div class="sync-name">Mieszkanie 15A</div>
+                    <div class="sync-type">Nowy odbiór</div>
+                </div>
+                <div class="sync-status pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="sync-item">
+                <div class="sync-icon defect">
+                    <i class="fas fa-exclamation-circle"></i>
+                </div>
+                <div class="sync-info">
+                    <div class="sync-name">Usterka #5 - Mieszkanie 15A</div>
+                    <div class="sync-type">Nowa usterka + 2 zdjęcia</div>
+                </div>
+                <div class="sync-status pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="sync-item">
+                <div class="sync-icon photo">
+                    <i class="fas fa-image"></i>
+                </div>
+                <div class="sync-info">
+                    <div class="sync-name">Zdjęcie - Usterka #3</div>
+                    <div class="sync-type">Nowe zdjęcie</div>
+                </div>
+                <div class="sync-status pending">
+                    <i class="fas fa-clock"></i>
+                </div>
+            </div>
+
+            <div class="section-title">Ostatnio zsynchronizowane</div>
+
+            <div class="sync-item synced">
+                <div class="sync-icon reception">
+                    <i class="fas fa-warehouse"></i>
+                </div>
+                <div class="sync-info">
+                    <div class="sync-name">Garaż G-042</div>
+                    <div class="sync-type">Wczoraj, 18:45</div>
+                </div>
+                <div class="sync-status success">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-action">
+            <button class="btn-primary btn-sync">
+                <i class="fas fa-sync-alt"></i>
+                Synchronizuj teraz
+            </button>
+        </div>
+
+        <nav class="bottom-nav">
+            <div class="nav-item" onclick="showScreen('screen-receptions')">
+                <i class="fas fa-clipboard-list"></i>
+                <span>Odbiory</span>
+            </div>
+            <div class="nav-item active">
+                <i class="fas fa-sync-alt"></i>
+                <span>Sync</span>
+            </div>
+            <div class="nav-item">
+                <i class="fas fa-cog"></i>
+                <span>Ustawienia</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
