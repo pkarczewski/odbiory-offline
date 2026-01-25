@@ -8,6 +8,8 @@ import {
   ScrollView,
   Image,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -92,67 +94,77 @@ export default function NewDefectScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <Header title="Nowa usterka" onBack={() => router.back()} />
 
-      <ScrollView style={styles.content} contentContainerStyle={styles.scrollContent}>
-        {parsedMarkerX !== null && parsedMarkerY !== null && (
-          <View style={styles.locationBadge}>
-            <Ionicons name="location" size={18} color={colors.success} />
-            <Text style={styles.locationText}>Pozycja zaznaczona na rzucie</Text>
-          </View>
-        )}
-
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Opis usterki</Text>
-          <TextInput
-            style={styles.textArea}
-            placeholder="Opisz usterkę..."
-            value={description}
-            onChangeText={setDescription}
-            placeholderTextColor={colors.textLight}
-            multiline
-            numberOfLines={4}
-            textAlignVertical="top"
-          />
-        </View>
-
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Zdjęcia</Text>
-
-          <View style={styles.photosGrid}>
-            {photos.map((uri, index) => (
-              <View key={index} style={styles.photoItem}>
-                <Image source={{ uri }} style={styles.photoImage} />
-                <TouchableOpacity
-                  style={styles.photoRemove}
-                  onPress={() => handleRemovePhoto(index)}
-                >
-                  <Ionicons name="close" size={16} color="white" />
-                </TouchableOpacity>
-              </View>
-            ))}
-
-            <TouchableOpacity style={styles.addPhotoBtn} onPress={handleTakePhoto}>
-              <Ionicons name="camera" size={28} color={colors.primary} />
-              <Text style={styles.addPhotoText}>Aparat</Text>
-            </TouchableOpacity>
-
-            <TouchableOpacity style={styles.addPhotoBtn} onPress={handlePickPhoto}>
-              <Ionicons name="images" size={28} color={colors.primary} />
-              <Text style={styles.addPhotoText}>Galeria</Text>
-            </TouchableOpacity>
-          </View>
-        </View>
-      </ScrollView>
-
-      <View style={styles.bottomAction}>
-        <TouchableOpacity
-          style={[styles.saveButton, isLoading && styles.saveButtonDisabled]}
-          onPress={handleSave}
-          disabled={isLoading}
+      <KeyboardAvoidingView
+        style={styles.keyboardView}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={0}
+      >
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
         >
-          <Ionicons name="checkmark" size={24} color="white" />
-          <Text style={styles.saveButtonText}>Zapisz usterkę</Text>
-        </TouchableOpacity>
-      </View>
+          {parsedMarkerX !== null && parsedMarkerY !== null && (
+            <View style={styles.locationBadge}>
+              <Ionicons name="location" size={18} color={colors.success} />
+              <Text style={styles.locationText}>Pozycja zaznaczona na rzucie</Text>
+            </View>
+          )}
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Opis usterki</Text>
+            <TextInput
+              style={styles.textArea}
+              placeholder="Opisz usterkę..."
+              value={description}
+              onChangeText={setDescription}
+              placeholderTextColor={colors.textLight}
+              multiline
+              numberOfLines={4}
+              textAlignVertical="top"
+            />
+          </View>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Zdjęcia</Text>
+
+            <View style={styles.photosGrid}>
+              {photos.map((uri, index) => (
+                <View key={index} style={styles.photoItem}>
+                  <Image source={{ uri }} style={styles.photoImage} />
+                  <TouchableOpacity
+                    style={styles.photoRemove}
+                    onPress={() => handleRemovePhoto(index)}
+                  >
+                    <Ionicons name="close" size={16} color="white" />
+                  </TouchableOpacity>
+                </View>
+              ))}
+
+              <TouchableOpacity style={styles.addPhotoBtn} onPress={handleTakePhoto}>
+                <Ionicons name="camera" size={28} color={colors.primary} />
+                <Text style={styles.addPhotoText}>Aparat</Text>
+              </TouchableOpacity>
+
+              <TouchableOpacity style={styles.addPhotoBtn} onPress={handlePickPhoto}>
+                <Ionicons name="images" size={28} color={colors.primary} />
+                <Text style={styles.addPhotoText}>Galeria</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          <View style={styles.bottomAction}>
+            <TouchableOpacity
+              style={[styles.saveButton, isLoading && styles.saveButtonDisabled]}
+              onPress={handleSave}
+              disabled={isLoading}
+            >
+              <Ionicons name="checkmark" size={24} color="white" />
+              <Text style={styles.saveButtonText}>Zapisz usterkę</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -162,12 +174,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bgLight,
   },
+  keyboardView: {
+    flex: 1,
+  },
   content: {
     flex: 1,
   },
   scrollContent: {
     padding: spacing.lg,
-    paddingBottom: 120,
+    paddingBottom: spacing.lg,
   },
   locationBadge: {
     flexDirection: 'row',
@@ -246,11 +261,8 @@ const styles = StyleSheet.create({
     color: colors.textMedium,
   },
   bottomAction: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     padding: spacing.lg,
+    paddingTop: spacing.md,
     backgroundColor: colors.bgLight,
   },
   saveButton: {

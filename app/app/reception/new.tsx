@@ -8,6 +8,8 @@ import {
   ScrollView,
   Image,
   Alert,
+  KeyboardAvoidingView,
+  Platform,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -58,64 +60,74 @@ export default function NewReceptionScreen() {
     <SafeAreaView style={styles.container} edges={['top']}>
       <Header title="Nowy odbiór" onBack={() => router.back()} />
 
-      <ScrollView style={styles.content} contentContainerStyle={styles.scrollContent}>
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Nazwa odbioru *</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="np. Mieszkanie 15A"
-            value={name}
-            onChangeText={setName}
-            placeholderTextColor={colors.textLight}
-          />
-        </View>
-
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Adres</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="np. ul. Słoneczna 12, Warszawa"
-            value={address}
-            onChangeText={setAddress}
-            placeholderTextColor={colors.textLight}
-          />
-        </View>
-
-        <View style={styles.formGroup}>
-          <Text style={styles.label}>Rzut lokalu</Text>
-
-          {floorPlanUri ? (
-            <View style={styles.floorPlanPreview}>
-              <Image source={{ uri: floorPlanUri }} style={styles.previewImage} />
-              <TouchableOpacity
-                style={styles.removeButton}
-                onPress={() => setFloorPlanUri(null)}
-              >
-                <Ionicons name="close" size={20} color="white" />
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <View style={styles.uploadButtons}>
-              <TouchableOpacity style={styles.uploadBtn} onPress={handlePickFloorPlan}>
-                <Ionicons name="folder-open" size={28} color={colors.primary} />
-                <Text style={styles.uploadText}>Wybierz plik</Text>
-                <Text style={styles.uploadHint}>PDF lub obraz</Text>
-              </TouchableOpacity>
-            </View>
-          )}
-        </View>
-      </ScrollView>
-
-      <View style={styles.bottomAction}>
-        <TouchableOpacity
-          style={[styles.saveButton, isLoading && styles.saveButtonDisabled]}
-          onPress={handleSave}
-          disabled={isLoading}
+      <KeyboardAvoidingView
+        style={styles.keyboardView}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+        keyboardVerticalOffset={0}
+      >
+        <ScrollView
+          style={styles.content}
+          contentContainerStyle={styles.scrollContent}
+          keyboardShouldPersistTaps="handled"
         >
-          <Ionicons name="checkmark" size={24} color="white" />
-          <Text style={styles.saveButtonText}>Utwórz odbiór</Text>
-        </TouchableOpacity>
-      </View>
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Nazwa odbioru *</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="np. Mieszkanie 15A"
+              value={name}
+              onChangeText={setName}
+              placeholderTextColor={colors.textLight}
+            />
+          </View>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Adres</Text>
+            <TextInput
+              style={styles.input}
+              placeholder="np. ul. Słoneczna 12, Warszawa"
+              value={address}
+              onChangeText={setAddress}
+              placeholderTextColor={colors.textLight}
+            />
+          </View>
+
+          <View style={styles.formGroup}>
+            <Text style={styles.label}>Rzut lokalu</Text>
+
+            {floorPlanUri ? (
+              <View style={styles.floorPlanPreview}>
+                <Image source={{ uri: floorPlanUri }} style={styles.previewImage} />
+                <TouchableOpacity
+                  style={styles.removeButton}
+                  onPress={() => setFloorPlanUri(null)}
+                >
+                  <Ionicons name="close" size={20} color="white" />
+                </TouchableOpacity>
+              </View>
+            ) : (
+              <View style={styles.uploadButtons}>
+                <TouchableOpacity style={styles.uploadBtn} onPress={handlePickFloorPlan}>
+                  <Ionicons name="folder-open" size={28} color={colors.primary} />
+                  <Text style={styles.uploadText}>Wybierz plik</Text>
+                  <Text style={styles.uploadHint}>PDF lub obraz</Text>
+                </TouchableOpacity>
+              </View>
+            )}
+          </View>
+
+          <View style={styles.bottomAction}>
+            <TouchableOpacity
+              style={[styles.saveButton, isLoading && styles.saveButtonDisabled]}
+              onPress={handleSave}
+              disabled={isLoading}
+            >
+              <Ionicons name="checkmark" size={24} color="white" />
+              <Text style={styles.saveButtonText}>Utwórz odbiór</Text>
+            </TouchableOpacity>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
     </SafeAreaView>
   );
 }
@@ -125,12 +137,15 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.bgLight,
   },
+  keyboardView: {
+    flex: 1,
+  },
   content: {
     flex: 1,
   },
   scrollContent: {
     padding: spacing.lg,
-    paddingBottom: 120,
+    paddingBottom: spacing.lg,
   },
   formGroup: {
     marginBottom: spacing.xl,
@@ -197,11 +212,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   bottomAction: {
-    position: 'absolute',
-    bottom: 0,
-    left: 0,
-    right: 0,
     padding: spacing.lg,
+    paddingTop: spacing.md,
     backgroundColor: colors.bgLight,
   },
   saveButton: {
